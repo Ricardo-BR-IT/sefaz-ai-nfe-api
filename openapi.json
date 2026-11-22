@@ -15,8 +15,12 @@
   },
   "servers": [
     {
+      "url": "https://sefaz-ai-nfe-api.onrender.com",
+      "description": "Production HTTPS API (Render Cloud)"
+    },
+    {
       "url": "http://127.0.0.1:8787",
-      "description": "Local Zero-Egress SEFAZ AI NF-e Server"
+      "description": "Local Development Server"
     }
   ],
   "paths": {
@@ -25,7 +29,9 @@
         "operationId": "healthCheck",
         "summary": "Service health and vault status",
         "responses": {
-          "200": { "description": "Service is healthy" }
+          "200": {
+            "description": "Service is healthy"
+          }
         }
       }
     },
@@ -39,22 +45,50 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["cnpj", "pfx_base64", "password"],
+                "required": [
+                  "cnpj",
+                  "pfx_base64",
+                  "password"
+                ],
                 "properties": {
-                  "cnpj": { "type": "string", "example": "33444555000181" },
-                  "pfx_base64": { "type": "string", "description": "Base64-encoded .pfx/.p12 file" },
-                  "password": { "type": "string" },
-                  "label": { "type": "string" },
-                  "uf": { "type": "string", "default": "SP" },
-                  "environment": { "type": "string", "enum": ["production", "homologation"], "default": "production" }
+                  "cnpj": {
+                    "type": "string",
+                    "example": "33444555000181"
+                  },
+                  "pfx_base64": {
+                    "type": "string",
+                    "description": "Base64-encoded .pfx/.p12 file"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "uf": {
+                    "type": "string",
+                    "default": "SP"
+                  },
+                  "environment": {
+                    "type": "string",
+                    "enum": [
+                      "production",
+                      "homologation"
+                    ],
+                    "default": "production"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "201": { "description": "Certificate encrypted and stored in AES-256-GCM vault" },
-          "400": { "description": "Invalid CNPJ or certificate payload" }
+          "201": {
+            "description": "Certificate encrypted and stored in AES-256-GCM vault"
+          },
+          "400": {
+            "description": "Invalid CNPJ or certificate payload"
+          }
         }
       }
     },
@@ -68,21 +102,52 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["cnpj", "chave"],
+                "required": [
+                  "cnpj",
+                  "chave"
+                ],
                 "properties": {
-                  "cnpj": { "type": "string", "example": "33444555000181" },
-                  "chave": { "type": "string", "minLength": 44, "maxLength": 44 },
-                  "auto_manifest": { "type": "boolean", "default": true },
-                  "mode": { "type": "string", "enum": ["sandbox", "live"], "default": "sandbox" },
-                  "environment": { "type": "string", "enum": ["production", "homologation"], "default": "production" }
+                  "cnpj": {
+                    "type": "string",
+                    "example": "33444555000181"
+                  },
+                  "chave": {
+                    "type": "string",
+                    "minLength": 44,
+                    "maxLength": 44
+                  },
+                  "auto_manifest": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "sandbox",
+                      "live"
+                    ],
+                    "default": "sandbox"
+                  },
+                  "environment": {
+                    "type": "string",
+                    "enum": [
+                      "production",
+                      "homologation"
+                    ],
+                    "default": "production"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "NF-e XML, AI-JSON, Markdown summary, token savings, and DANFE HTML" },
-          "422": { "description": "SEFAZ cStat error or 656 cooldown active" }
+          "200": {
+            "description": "NF-e XML, AI-JSON, Markdown summary, token savings, and DANFE HTML"
+          },
+          "422": {
+            "description": "SEFAZ cStat error or 656 cooldown active"
+          }
         }
       }
     },
@@ -96,16 +161,22 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["xml"],
+                "required": [
+                  "xml"
+                ],
                 "properties": {
-                  "xml": { "type": "string" }
+                  "xml": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Parsed AI-JSON, token savings metrics, and DANFE HTML" }
+          "200": {
+            "description": "Parsed AI-JSON, token savings metrics, and DANFE HTML"
+          }
         }
       }
     },
@@ -119,17 +190,25 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["chave"],
+                "required": [
+                  "chave"
+                ],
                 "properties": {
-                  "chave": { "type": "string" }
+                  "chave": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Valid access key metadata" },
-          "400": { "description": "Invalid access key" }
+          "200": {
+            "description": "Valid access key metadata"
+          },
+          "400": {
+            "description": "Invalid access key"
+          }
         }
       }
     },
@@ -144,16 +223,37 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "plan": { "type": "string", "enum": ["free", "starter", "pro", "scale"], "default": "starter" },
-                  "currency": { "type": "string", "enum": ["brl", "usd"], "default": "brl" },
-                  "email": { "type": "string", "format": "email" }
+                  "plan": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "starter",
+                      "pro",
+                      "scale"
+                    ],
+                    "default": "starter"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "brl",
+                      "usd"
+                    ],
+                    "default": "brl"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Stripe Checkout session details or Pix payment instructions" }
+          "200": {
+            "description": "Stripe Checkout session details or Pix payment instructions"
+          }
         }
       }
     }
