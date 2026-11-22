@@ -390,11 +390,12 @@ function createServer(options = {}) {
 
 if (require.main === module) {
   const PORT = parseInt(process.env.PORT || '8787', 10);
+  const HOST = process.env.HOST || '0.0.0.0';
   const server = createServer();
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log(`[SEFAZ AI NF-e API] Listening on http://127.0.0.1:${PORT}`);
-    console.log(`[SEFAZ AI NF-e API] Command Center: http://127.0.0.1:${PORT}/dashboard.html`);
-    console.log(`[SEFAZ AI NF-e API] OpenAPI 3.1:    http://127.0.0.1:${PORT}/openapi.json`);
+  server.listen(PORT, HOST, () => {
+    console.log(`[SEFAZ AI NF-e API] Listening on http://${HOST}:${PORT}`);
+    console.log(`[SEFAZ AI NF-e API] Command Center: http://${HOST}:${PORT}/dashboard.html`);
+    console.log(`[SEFAZ AI NF-e API] OpenAPI 3.1:    http://${HOST}:${PORT}/openapi.json`);
   });
 }
 
