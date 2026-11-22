@@ -1,0 +1,8 @@
+node_modules/
+vault/
+.env
+.env.local
+*.pfx
+*.p12
+*.log
+dist/*.zip

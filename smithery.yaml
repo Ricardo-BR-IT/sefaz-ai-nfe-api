@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      SEFAZ_VAULT_MASTER_KEY:
+        type: string
+        description: Optional 32-byte/passphrase master key for AES-256-GCM A1 certificate encryption.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["src/mcp-server.js"],
+      env: {
+        SEFAZ_VAULT_MASTER_KEY: config.SEFAZ_VAULT_MASTER_KEY || ""
+      }
+    })
+build:
+  dockerfile: ""
+name: "@ricardo-vieira/sefaz-ai-nfe-api"
+displayName: "SEFAZ AI NF-e & DFe XML Download API + MCP Server"
+description: "Download Brazilian NF-e XML from SEFAZ via mTLS + A1 AES-256-GCM Vault, Auto-Manifest (210210), compress XML to AI-JSON (-90%+ LLM tokens), and render DANFE HTML."
+vendor: "Ricardo Vieira Forge Cloud"
+contact: "souza@usa.com"
+homepage: "https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/sefaz-ai-nfe-api.html"

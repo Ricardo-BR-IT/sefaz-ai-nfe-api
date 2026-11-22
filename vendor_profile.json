@@ -1,0 +1,34 @@
+{
+  "ownerName": "Ricardo de Souza Vieira",
+  "vendorName": "Ricardo Vieira Forge Cloud",
+  "vendorId": "750891075",
+  "developerSpaceId": "ee545182-680b-4b8c-8906-06dd70d9b010",
+  "email": "souza@usa.com",
+  "phone": "+5521997808950",
+  "taxIdCpf": "09948336798",
+  "address": {
+    "line1": "Rua Maximino Fidelis, 822, Q108 L12, Barra Nova",
+    "city": "Saquarema",
+    "state": "RJ",
+    "postalCode": "28990-206",
+    "country": "Brazil"
+  },
+  "wiseUsd": {
+    "accountHolder": "Ricardo de Souza Vieira",
+    "accountType": "Checking",
+    "routingNumber": "026073150",
+    "accountNumber": "8313150492",
+    "swiftBic": "CMFGUS33",
+    "bankName": "Community Federal Savings Bank",
+    "bankAddress": "89-16 Jamaica Ave",
+    "bankCity": "Woodhaven",
+    "bankState": "NY",
+    "bankPostalCode": "11421",
+    "bankCountry": "United States"
+  },
+  "wiseEur": {
+    "accountHolder": "Ricardo de Souza Vieira",
+    "iban": "BE31 9676 1825 7855",
+    "swiftBic": "TRWIBEB1XXX"
+  }
+}

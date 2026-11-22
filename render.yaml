@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sefaz-ai-nfe-api
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm run check && node src/self-test.js
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VAULT_MASTER_KEY
+        generateValue: true
+      - key: STRIPE_PUBLISHABLE_KEY
+        value: pk_test_51SeHOVRMLNaCZSfxt8QczedcklmbOHZh5NO8H3iNpD7V4qjKvxX6V54kSR4cLIqrjCrgXoHYVPkEAKc1KTC7c7jh00fW1SoncL
+      - key: STRIPE_SECRET_KEY
+        sync: false

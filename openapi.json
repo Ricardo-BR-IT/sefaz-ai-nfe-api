@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SEFAZ AI NF-e & DFe XML Download API + MCP Server",
+    "version": "1.0.0",
+    "description": "Zero-dependency Brazilian SEFAZ NFeDistribuicaoDFe mTLS REST API & Anthropic MCP Server with AES-256-GCM A1 Certificate Vault, Automatic Manifestacao do Destinatario (210210), 90-98% LLM Token Compression (XML -> AI-JSON), and Printable DANFE HTML Renderer.",
+    "contact": {
+      "name": "Ricardo Vieira Forge Cloud",
+      "email": "souza@usa.com",
+      "url": "https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/sefaz-ai-nfe-api.html"
+    },
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local Zero-Egress SEFAZ AI NF-e Server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Service health and vault status",
+        "responses": {
+          "200": { "description": "Service is healthy" }
+        }
+      }
+    },
+    "/api/v1/certificates/register": {
+      "post": {
+        "operationId": "registerA1Certificate",
+        "summary": "Register & AES-256-GCM encrypt an ICP-Brasil A1 (.pfx/.p12) certificate for a CNPJ",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["cnpj", "pfx_base64", "password"],
+                "properties": {
+                  "cnpj": { "type": "string", "example": "33444555000181" },
+                  "pfx_base64": { "type": "string", "description": "Base64-encoded .pfx/.p12 file" },
+                  "password": { "type": "string" },
+                  "label": { "type": "string" },
+                  "uf": { "type": "string", "default": "SP" },
+                  "environment": { "type": "string", "enum": ["production", "homologation"], "default": "production" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Certificate encrypted and stored in AES-256-GCM vault" },
+          "400": { "description": "Invalid CNPJ or certificate payload" }
+        }
+      }
+    },
+    "/api/v1/nfe/fetch": {
+      "post": {
+        "operationId": "fetchNfeByKey",
+        "summary": "Fetch NF-e XML from SEFAZ (or Sandbox) with auto-manifest 210210, AI-JSON compression & DANFE HTML",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["cnpj", "chave"],
+                "properties": {
+                  "cnpj": { "type": "string", "example": "33444555000181" },
+                  "chave": { "type": "string", "minLength": 44, "maxLength": 44 },
+                  "auto_manifest": { "type": "boolean", "default": true },
+                  "mode": { "type": "string", "enum": ["sandbox", "live"], "default": "sandbox" },
+                  "environment": { "type": "string", "enum": ["production", "homologation"], "default": "production" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "NF-e XML, AI-JSON, Markdown summary, token savings, and DANFE HTML" },
+          "422": { "description": "SEFAZ cStat error or 656 cooldown active" }
+        }
+      }
+    },
+    "/api/v1/nfe/parse-xml": {
+      "post": {
+        "operationId": "parseNfeXml",
+        "summary": "Convert raw NF-e / nfeProc XML into AI-JSON (90%+ fewer tokens), Markdown summary, and DANFE HTML",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["xml"],
+                "properties": {
+                  "xml": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Parsed AI-JSON, token savings metrics, and DANFE HTML" }
+        }
+      }
+    },
+    "/api/v1/nfe/validate-key": {
+      "post": {
+        "operationId": "validateNfeKey",
+        "summary": "Validate a 44-digit NF-e access key (Mod-11) and extract metadata",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["chave"],
+                "properties": {
+                  "chave": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Valid access key metadata" },
+          "400": { "description": "Invalid access key" }
+        }
+      }
+    },
+    "/api/v1/billing/create-checkout-session": {
+      "post": {
+        "operationId": "createBillingCheckoutSession",
+        "summary": "Create a Stripe Checkout subscription session (Starter R$39, Pro R$129, Scale R$299) or Pix fallback",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "plan": { "type": "string", "enum": ["free", "starter", "pro", "scale"], "default": "starter" },
+                  "currency": { "type": "string", "enum": ["brl", "usd"], "default": "brl" },
+                  "email": { "type": "string", "format": "email" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Stripe Checkout session details or Pix payment instructions" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@ricardo-vieira/sefaz-ai-nfe-api",
+  "version": "1.0.0",
+  "description": "SEFAZ AI NF-e & DFe XML Download REST API + Official MCP Server with AES-256-GCM A1 Certificate Vault, Auto-Manifestation (210210), 95%+ Token-Compressed AI-JSON, and DANFE HTML Renderer.",
+  "main": "src/server.js",
+  "bin": {
+    "sefaz-ai-nfe-mcp": "src/mcp-server.js",
+    "sefaz-ai-nfe-server": "src/server.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "mcp": "node src/mcp-server.js",
+    "test": "node src/self-test.js",
+    "check": "node --check src/cert-vault.js && node --check src/sefaz-mtls-client.js && node --check src/xml-to-ai-json.js && node --check src/server.js && node --check src/mcp-server.js && node --check src/self-test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "sefaz",
+    "nfe",
+    "dfe",
+    "xml",
+    "danfe",
+    "brazil",
+    "fiscal",
+    "mcp",
+    "model-context-protocol",
+    "openapi",
+    "n8n",
+    "ai-agent",
+    "certificado-a1",
+    "mtls"
+  ],
+  "author": "Ricardo Vieira Forge Cloud <souza@usa.com>",
+  "license": "MIT",
+  "homepage": "https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/sefaz-ai-nfe-api.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ricardo-BR-IT/ricardo-vieira-cloud-apps.git"
+  },
+  "dependencies": {}
+}

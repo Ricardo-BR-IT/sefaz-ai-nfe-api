@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sefaz-ai-nfe-api": {
+      "command": "node",
+      "args": ["C:/Users/ricod/.gemini/antigravity/scratch/sefaz-ai-nfe-factory/src/mcp-server.js"],
+      "env": {
+        "SEFAZ_VAULT_MASTER_KEY": "change-me-to-your-32-byte-secret"
+      }
+    }
+  }
+}
