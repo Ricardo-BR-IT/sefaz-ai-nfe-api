@@ -1,0 +1,13 @@
+name: Keep-Alive Render API (Zero Cold-Start)
+on:
+  schedule:
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health on Render Production
+        run: |
+          curl -fsS --max-time 30 https://sefaz-ai-nfe-api.onrender.com/health
+          echo ""
