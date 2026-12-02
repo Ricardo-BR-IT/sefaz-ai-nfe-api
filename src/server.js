@@ -30,9 +30,9 @@ const PRICING_TIERS = {
     priceUsd: 7.9,
     monthlyNfeQuota: 300,
     maxCnpjs: 2,
-    stripeProductId: 'prod_VfyWSJ2EFonwF7',
-    stripePriceId: 'price_1UecZ3RMLNaCZSfxchVjJsK3',
-    stripePaymentLink: 'https://buy.stripe.com/test_8x214pgMF3lU3tWcEr9MY00',
+    stripeProductId: 'prod_VjVP04buM0JihB',
+    stripePriceId: 'price_1Ui2OiRMLNaCZSfxRNtBwbVY',
+    stripePaymentLink: 'https://buy.stripe.com/8x214pgMF3lU3tWcEr9MY00',
     features: ['300 NF-es/mês', '2 CNPJs', 'Manifestação Automática (210210)', 'JSON AI-Ready (95%+ menos tokens) + XML + DANFE']
   },
   pro: {
@@ -42,9 +42,9 @@ const PRICING_TIERS = {
     priceUsd: 24.9,
     monthlyNfeQuota: 2500,
     maxCnpjs: 15,
-    stripeProductId: 'prod_VfyWpDxyGkeDLf',
-    stripePriceId: 'price_1UecZZRMLNaCZSfxm3apse5s',
-    stripePaymentLink: 'https://buy.stripe.com/test_00w6oJdAt1dM9Skawj9MY01',
+    stripeProductId: 'prod_VjVPUGpu1Ze2Jc',
+    stripePriceId: 'price_1Ui2P4RMLNaCZSfxzgfmgPEs',
+    stripePaymentLink: 'https://buy.stripe.com/00w6oJdAt1dM9Skawj9MY01',
     features: ['2.500 NF-es/mês', '15 CNPJs (multi-certificado A1)', 'Webhooks + MCP dedicado + n8n/Make Node']
   },
   scale: {
@@ -54,9 +54,9 @@ const PRICING_TIERS = {
     priceUsd: 59.0,
     monthlyNfeQuota: 10000,
     maxCnpjs: -1,
-    stripeProductId: 'prod_VfyWhfqdQLpMKU',
-    stripePriceId: 'price_1UecZhRMLNaCZSfxLn0wOKlv',
-    stripePaymentLink: 'https://buy.stripe.com/test_fZuaEZ7c55u28Og33R9MY02',
+    stripeProductId: 'prod_VjVQmzJpZNn27S',
+    stripePriceId: 'price_1Ui2PDRMLNaCZSfxSCAjbUiK',
+    stripePaymentLink: 'https://buy.stripe.com/fZuaEZ7c55u28Og33R9MY02',
     features: ['10.000 NF-es/mês', 'CNPJs ilimitados', 'Excedente R$ 0,03/nota', 'Proteção anti-cStat 656']
   }
 };
